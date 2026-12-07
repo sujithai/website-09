@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /login
+Disallow: /login.html
+Disallow: /success.html
+Disallow: /api/
+
+Sitemap: https://scienwavetechnologies.in/sitemap.xml

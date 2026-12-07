@@ -1,0 +1,34 @@
+SCIENWAVE - PRIVATE CERTIFICATE REGISTER  (admin use only)
+==========================================================
+KEEP THIS FOLDER PRIVATE. It contains participant names.
+Do NOT upload this folder to GitHub or to the website. It sits OUTSIDE the UPLOAD_ALL_HERE folder on purpose.
+
+FILES
+ - certificates-register.csv : the 38 certificates you shared (18 DevOps Workshop, 20 internship), ready to upload.
+ - certificates-seed.json    : the same records in the website's file format (second method below).
+
+METHOD 1 (recommended): admin panel, nothing public
+ 1. Open https://your-site/admin and log in with your admin password.
+ 2. Go to "Bulk upload", choose certificates-register.csv (or paste rows from Excel / Google Sheets).
+ 3. Click upload. The records now work in the "Verify a certificate" box (Reference ID + name).
+ 4. To add one later: use the "Add certificate" form in the same admin page. To cancel a certificate, press Revoke.
+ Requirement: Upstash Redis must be connected in Vercel (UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN).
+ Without it the admin page shows "Add UPSTASH... to enable saving changes".
+
+METHOD 2 (no Upstash): file in the website code
+ 1. Copy certificates-seed.json over  UPLOAD_ALL_HERE/api/_data/certificates.json
+ 2. Upload to a PRIVATE GitHub repository and redeploy.
+ 3. The file lives in the api folder, which visitors cannot browse. Only the verification box can read it, and it needs both the
+    Reference ID and the exact name. If your repository is PUBLIC, use Method 1 instead.
+
+ADDING NEW CERTIFICATES (columns)
+ ref      Reference ID printed on the certificate, e.g. SWT-AI-011
+ name     Full name exactly as printed
+ program  e.g. Artificial Intelligence & Machine Learning Internship
+ role     Participant
+ period   e.g. 03 June 2026 to 02 July 2026   (workshops: the workshop date)
+ issued   Issue date printed on the certificate
+
+RULES
+ - Only add a certificate after the person has really completed the programme.
+ - Never share this folder. Verification shows only valid / revoked, plus the details printed on the certificate.
